@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Runs everything that must pass before work counts as done. CI runs this too.
+set -euo pipefail
+cd "$(dirname "$0")"
+
+# Use the Node version in .nvmrc, whatever the shell's default is.
+if [[ "$(node --version 2>/dev/null)" != v$(cat .nvmrc).* && -s "$HOME/.nvm/nvm.sh" ]]; then
+  set +eu; . "$HOME/.nvm/nvm.sh" --no-use; nvm use --silent "$(cat .nvmrc)"; set -eu
+fi
+[[ "$(node --version)" == v$(cat .nvmrc).* ]] || { echo "Node $(cat .nvmrc) is needed. Run: nvm install $(cat .nvmrc)"; exit 1; }
+
+step() { printf '\n== %s\n' "$1"; }
+export ASTRO_TELEMETRY_DISABLED=1 CF_SEND_TELEMETRY=false
+
+step "No drafts in git"
+drafts=$(git grep --cached -lE '^draft: *true' -- 'content/posts/*/index.md' || true)
+[[ -z "$drafts" ]] || { echo "The repo is public, so drafts must not be committed: $drafts"; exit 1; }
+echo "ok"
+
+cd site
+step "Types";            npm run -s types
+step "Unit and build-failure tests"; npm run -s test
+step "Build";            npm run -s build
+step "Pages in a browser"; npm run -s test:pages
+step "Cloudflare accepts the build"; npx cf deploy ./dist --dry-run
+printf '\nAll checks passed.\n'

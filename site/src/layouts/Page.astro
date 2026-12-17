@@ -1,0 +1,36 @@
+---
+import '../styles/site.css';
+import { SITE_NAME, SITE_URL } from '../lib/settings.ts';
+
+interface Props {
+  title?: string;
+  description: string;
+  path?: string;
+}
+
+const { title, description, path } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE_NAME}` : SITE_NAME;
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title ?? SITE_NAME} />
+    <meta property="og:description" content={description} />
+    {path && <link rel="canonical" href={new URL(path, SITE_URL).href} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site">
+      <a class="name" href="/">{SITE_NAME}</a>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+  </body>
+</html>
