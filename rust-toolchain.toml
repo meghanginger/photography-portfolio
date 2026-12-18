@@ -1,0 +1,5 @@
+# The Rust version for studio, like .nvmrc for Node. rustup installs it when needed.
+[toolchain]
+channel = "1.100"
+components = ["rustfmt", "clippy"]
+profile = "minimal"

@@ -17,6 +17,13 @@ drafts=$(git grep --cached -lE '^draft: *true' -- 'content/posts/*/index.md' || 
 [[ -z "$drafts" ]] || { echo "The repo is public, so drafts must not be committed: $drafts"; exit 1; }
 echo "ok"
 
+# Rust: studio. The version is in rust-toolchain.toml.
+if ! command -v cargo >/dev/null && [[ -s "$HOME/.cargo/env" ]]; then . "$HOME/.cargo/env"; fi
+command -v cargo >/dev/null || { echo "Rust is needed. Install it from https://rustup.rs"; exit 1; }
+step "Rust formatting"; cargo fmt --check
+step "Rust lints";      cargo clippy --locked --all-targets -- -D warnings
+step "Rust tests";      cargo test --locked
+
 cd site
 step "Types";            npm run -s types
 step "Unit and build-failure tests"; npm run -s test

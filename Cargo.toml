@@ -1,0 +1,12 @@
+[workspace]
+members = ["crates/studio"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.100"
+
+# Image work is far too slow without optimisation, so dependencies are
+# optimised even in debug builds and tests. Our own code still builds quickly.
+[profile.dev.package."*"]
+opt-level = 3

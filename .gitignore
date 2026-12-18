@@ -1,5 +1,8 @@
 node_modules/
 dist/
+/target/
+# Images made by `studio build`; R2 holds the published copies
+/images/
 .astro/
 .cloudflare/
 .wrangler/
