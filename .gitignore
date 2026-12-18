@@ -12,8 +12,10 @@ playwright-report/
 .env.*
 .dev.vars*
 
-# Personal Claude Code settings
+# Personal Claude Code and editor settings, and private task notes
 .claude/settings.local.json
+.idea/
+/TASK.md
 
 # Original photos stay on the laptop and are backed up elsewhere
 content/**/*.jpg
