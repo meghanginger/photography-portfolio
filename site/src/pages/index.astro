@@ -1,5 +1,6 @@
 ---
 import Page from '../layouts/Page.astro';
+import Picture from '../components/Picture.astro';
 import { findPhoto, loadManifest } from '../lib/manifest.ts';
 import { pictureData } from '../lib/picture.ts';
 import { formatDate, getPosts, isoDate } from '../lib/posts.ts';
@@ -19,20 +20,7 @@ const posts = (await getPosts()).map((post) => {
     posts.map(({ id, data, cover }, index) => (
       <article class="entry">
         <figure class="photo column" style={`--ratio: ${cover.ratio}`}>
-          <picture>
-            <source type="image/avif" srcset={cover.avif} sizes={cover.sizes} />
-            <img
-              src={cover.src}
-              srcset={cover.jpg}
-              sizes={cover.sizes}
-              width={cover.width}
-              height={cover.height}
-              alt=""
-              loading={index === 0 ? 'eager' : 'lazy'}
-              decoding="async"
-              style={`background-color: ${cover.colour}`}
-            />
-          </picture>
+          <Picture data={cover} alt="" eager={index === 0} />
         </figure>
         <h2>
           <a href={`/posts/${id}`}>{data.title}</a>

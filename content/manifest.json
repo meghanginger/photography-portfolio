@@ -48,6 +48,102 @@
         1200,
         1600
       ]
+    },
+    "portfolio/01.jpg": {
+      "hash": "5a34f66d",
+      "width": 1600,
+      "height": 1067,
+      "colour": "#b8b8b4",
+      "sizes": [
+        480,
+        800,
+        1200,
+        1600
+      ]
+    },
+    "portfolio/02.jpg": {
+      "hash": "2e4c8242",
+      "width": 1067,
+      "height": 1600,
+      "colour": "#8e8e8a",
+      "sizes": [
+        480,
+        800,
+        1200,
+        1600
+      ]
+    },
+    "portfolio/03.jpg": {
+      "hash": "65c1ad7e",
+      "width": 1600,
+      "height": 1600,
+      "colour": "#646461",
+      "sizes": [
+        480,
+        800,
+        1200,
+        1600
+      ]
+    },
+    "portfolio/04.jpg": {
+      "hash": "81fb3c74",
+      "width": 1600,
+      "height": 600,
+      "colour": "#b8b8b4",
+      "sizes": [
+        480,
+        800,
+        1200,
+        1600
+      ]
+    },
+    "portfolio/05.jpg": {
+      "hash": "75cb77b1",
+      "width": 1600,
+      "height": 1200,
+      "colour": "#8e8e8a",
+      "sizes": [
+        480,
+        800,
+        1200,
+        1600
+      ]
+    },
+    "portfolio/06.jpg": {
+      "hash": "0753ffa1",
+      "width": 1200,
+      "height": 1600,
+      "colour": "#646461",
+      "sizes": [
+        480,
+        800,
+        1200,
+        1600
+      ]
+    },
+    "portfolio/07.jpg": {
+      "hash": "d734ac2a",
+      "width": 1600,
+      "height": 900,
+      "colour": "#b8b8b4",
+      "sizes": [
+        480,
+        800,
+        1200,
+        1600
+      ]
+    },
+    "portfolio/08.jpg": {
+      "hash": "e3ac990c",
+      "width": 1280,
+      "height": 1600,
+      "colour": "#8e8e8a",
+      "sizes": [
+        480,
+        800,
+        1200,
+        1600
+      ]
     }
   }
 }

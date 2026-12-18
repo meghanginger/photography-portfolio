@@ -1,0 +1,26 @@
+---
+import type { pictureData } from '../lib/picture.ts';
+
+interface Props {
+  data: ReturnType<typeof pictureData>;
+  alt: string;
+  eager?: boolean;
+}
+
+const { data, alt, eager = false } = Astro.props;
+---
+
+<picture>
+  <source type="image/avif" srcset={data.avif} sizes={data.sizes} />
+  <img
+    src={data.src}
+    srcset={data.jpg}
+    sizes={data.sizes}
+    width={data.width}
+    height={data.height}
+    alt={alt}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+    style={`background-color: ${data.colour}`}
+  />
+</picture>

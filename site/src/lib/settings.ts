@@ -4,10 +4,19 @@ export const SITE_NAME = 'Meghan Avery';
 export const SITE_URL = 'https://meghanavery.com';
 
 /**
- * Where photos are served from. Milestone 1 serves placeholders from the site
- * itself. From milestone 2 this becomes https://img.meghanavery.com.
+ * Where photos are served from. Set IMAGE_BASE when building to change it,
+ * for example IMAGE_BASE=https://img.meghanavery.com for production. The
+ * default, /img, serves the placeholders in site/public/img, which is also
+ * what the tests use, so they never depend on R2 being online.
  */
-export const IMAGE_BASE = '/img';
+export const IMAGE_BASE = imageBase(process.env.IMAGE_BASE || '/img');
+
+function imageBase(value: string): string {
+  if (!/^(\/|https:\/\/)/.test(value) || value.endsWith('/')) {
+    throw new Error(`IMAGE_BASE must start with "/" or "https://" and not end with "/", found "${value}".`);
+  }
+  return value;
+}
 
 /** Tests point this at folders of deliberately broken content. */
 export const CONTENT_DIR = resolve(process.env.CONTENT_DIR ?? '../content');

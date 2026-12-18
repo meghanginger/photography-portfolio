@@ -46,6 +46,34 @@ header.site {
   text-decoration: none;
 }
 
+header.site {
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.menu {
+  display: flex;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1rem;
+}
+
+.menu a {
+  color: var(--quiet);
+  text-decoration: none;
+}
+
+.menu a:hover,
+.menu a[aria-current='page'] {
+  color: var(--text);
+}
+
+.menu a:hover {
+  text-decoration: underline;
+}
+
 main {
   padding: 0 var(--edge) var(--space);
 }
@@ -141,6 +169,20 @@ h1 {
   max-width: var(--wide);
   display: grid;
   gap: var(--space) var(--gap);
+}
+
+/* The portfolio: one photo after another, each whole within the window. */
+main > .portfolio {
+  max-width: var(--wide);
+}
+
+.portfolio > .photo {
+  margin: 0 auto var(--space);
+  max-width: min(var(--wide), 85vh * var(--ratio));
+}
+
+.portfolio > .photo:last-child {
+  margin-bottom: 0;
 }
 
 @media (min-width: 640px) {

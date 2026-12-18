@@ -50,7 +50,8 @@ export function remarkPhotos({ contentDir, imageBase, getManifest }: Options) {
 
     const figure = (image: Image, layout: Layout) => {
       if (!image.alt?.trim()) throw new Error(`${at(image)}: photo "${image.url}" has no alt text.`);
-      const photo = findPhoto(getManifest(), `${folder}/${decodeURI(image.url)}`, at(image));
+      const key = [folder, decodeURI(image.url)].filter(Boolean).join('/');
+      const photo = findPhoto(getManifest(), key, at(image));
       const data = pictureData(photo, layout, imageBase);
       const picture = element('picture', {}, [
         element('source', { type: 'image/avif', srcSet: data.avif, sizes: data.sizes }),

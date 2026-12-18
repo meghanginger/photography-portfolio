@@ -1,6 +1,9 @@
+import { createHash } from 'node:crypto';
 import { defineConfig } from '@playwright/test';
 
-const port = 4399;
+// Each copy of the repo gets its own port, so checks in parallel worktrees
+// do not collide.
+const port = Number(process.env.PREVIEW_PORT) || 4300 + (createHash('sha256').update(process.cwd()).digest()[0]! % 200);
 const sizes = { phone: [390, 844], tablet: [768, 1024], desktop: [1440, 900] } as const;
 
 export default defineConfig({
