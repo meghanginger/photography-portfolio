@@ -18,6 +18,9 @@ function imageBase(value: string): string {
   return value;
 }
 
+/** Where `studio build` writes photos. The local site shows them from here. */
+export const LOCAL_IMAGES_DIR = resolve(process.env.LOCAL_IMAGES_DIR ?? '../images');
+
 /** Tests point this at folders of deliberately broken content. */
 export const CONTENT_DIR = resolve(process.env.CONTENT_DIR ?? '../content');
 

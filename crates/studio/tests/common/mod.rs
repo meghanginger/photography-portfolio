@@ -35,6 +35,11 @@ pub fn add_post(root: &Path, slug: &str, draft: bool, photos: &[&str]) {
     fs::write(folder.join("index.md"), text).unwrap();
 }
 
+/// The settings file studio reads in tests. See `studio_with_env`.
+pub fn settings_file(root: &Path) -> PathBuf {
+    root.join(".git/studio.env")
+}
+
 /// Runs the studio program.
 pub fn studio(root: &Path, args: &[&str]) -> Output {
     studio_with_env(root, args, &[])
@@ -52,6 +57,10 @@ pub fn studio_with_env(root: &Path, args: &[&str], env: &[(&str, &str)]) -> Outp
     ] {
         command.env_remove(name);
     }
+    // Never the owner's real settings file: one inside this test's own folder,
+    // which only exists if the test writes it. It sits in .git so it is
+    // never mistaken for content.
+    command.env("STUDIO_ENV_FILE", settings_file(root));
     command.envs(env.iter().copied());
     command.output().unwrap()
 }

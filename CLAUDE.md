@@ -11,4 +11,5 @@ or copy its budget or plans into public files, commits or pull requests.
 - The repo is public. Never commit drafts, original photos or secrets.
 - Look at the screenshots in `site/test-results/screenshots/` after changing the design.
 - Deploying to production needs the owner's approval every time.
-- Until milestone 2, `npm run placeholders` makes the photos and `content/manifest.json`.
+- `studio build` writes photos to `images/`, and `npm run dev` shows them. Tests answer photo requests with stand-ins when the real file is not on this computer, so they pass on GitHub too.
+- Never read `~/.config/studio/.env`: it holds the R2 keys. Tests point studio at a temporary file instead.

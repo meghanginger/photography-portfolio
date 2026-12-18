@@ -3,7 +3,8 @@ import { unified } from '@astrojs/markdown-remark';
 import remarkDirective from 'remark-directive';
 import { loadManifest } from './src/lib/manifest.ts';
 import { remarkPhotos } from './src/lib/remark-photos.ts';
-import { CONTENT_DIR, IMAGE_BASE, MANIFEST_PATH, SITE_URL } from './src/lib/settings.ts';
+import { localImages } from './src/lib/local-images.ts';
+import { CONTENT_DIR, IMAGE_BASE, LOCAL_IMAGES_DIR, MANIFEST_PATH, SITE_URL } from './src/lib/settings.ts';
 
 export default defineConfig({
   site: SITE_URL,
@@ -14,6 +15,8 @@ export default defineConfig({
   outDir: process.env.OUT_DIR ?? './dist',
   cacheDir: process.env.CACHE_DIR ?? './node_modules/.astro',
   devToolbar: { enabled: false },
+  // When photos are served from this site, show studio's local output first.
+  vite: { plugins: IMAGE_BASE.startsWith('/') ? [localImages(IMAGE_BASE, LOCAL_IMAGES_DIR)] : [] },
   markdown: {
     processor: unified({
       remarkPlugins: [

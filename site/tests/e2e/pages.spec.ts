@@ -1,6 +1,9 @@
 import { readdirSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { servePhotos } from './photos.ts';
+
+test.beforeEach(({ page }) => servePhotos(page));
 
 // Every page in the build is tested, so new pages are covered automatically.
 const pages = readdirSync('dist', { recursive: true, encoding: 'utf8' })

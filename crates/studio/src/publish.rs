@@ -4,7 +4,7 @@
 //! Draft posts stay private: their photos are not uploaded, and neither the
 //! posts nor their manifest entries are committed.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::env;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
@@ -61,10 +61,81 @@ pub fn publish(root: &Path) -> Result<()> {
     Ok(())
 }
 
-/// Connects to R2 with settings from environment variables.
+/// The four settings `publish` needs.
+const SETTINGS: [&str; 4] = [
+    "R2_ACCOUNT_ID",
+    "R2_BUCKET",
+    "R2_ACCESS_KEY_ID",
+    "R2_SECRET_ACCESS_KEY",
+];
+
+/// Where the owner keeps the R2 settings: outside the repo, so they can never
+/// be committed. `STUDIO_ENV_FILE` replaces it; tests point it at a temporary file.
+fn settings_file() -> Option<PathBuf> {
+    match env::var_os("STUDIO_ENV_FILE") {
+        Some(path) => Some(PathBuf::from(path)),
+        None => env::home_dir().map(|home| home.join(".config/studio/.env")),
+    }
+}
+
+/// Reads `NAME=value` lines. Blank lines, `#` comments, a leading `export `
+/// and quotes around the value are allowed.
+fn parse_settings(text: &str) -> BTreeMap<String, String> {
+    text.lines()
+        .map(str::trim)
+        .filter(|line| !line.is_empty() && !line.starts_with('#'))
+        .filter_map(|line| line.strip_prefix("export ").unwrap_or(line).split_once('='))
+        .map(|(name, value)| {
+            let value = value.trim();
+            let unquoted = ['"', '\'']
+                .iter()
+                .find_map(|q| value.strip_prefix(*q)?.strip_suffix(*q))
+                .unwrap_or(value);
+            (name.trim().to_string(), unquoted.to_string())
+        })
+        .collect()
+}
+
+/// Loads the settings file, if there is one. A missing file is fine, because
+/// the settings can also come from environment variables.
+fn load_settings_file(path: &Path) -> Result<BTreeMap<String, String>> {
+    let text = match std::fs::read_to_string(path) {
+        Ok(text) => text,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(BTreeMap::new()),
+        Err(error) => {
+            return Err(error).with_context(|| format!("reading {}", path.display()));
+        }
+    };
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        if std::fs::metadata(path)?.permissions().mode() & 0o077 != 0 {
+            eprintln!(
+                "Warning: other users on this computer can read {}. Fix it with: chmod 600 {}",
+                path.display(),
+                path.display()
+            );
+        }
+    }
+    Ok(parse_settings(&text))
+}
+
+/// Connects to R2. Each setting comes from an environment variable if one is
+/// set and not empty, otherwise from the settings file.
 /// `R2_ENDPOINT` replaces the address built from `R2_ACCOUNT_ID`; tests use it.
 pub fn r2_from_env() -> Result<AmazonS3> {
-    let read = |name: &str| env::var(name).ok().filter(|v| !v.is_empty());
+    let path = settings_file();
+    let file = match &path {
+        Some(path) => load_settings_file(path)?,
+        None => BTreeMap::new(),
+    };
+    let read = |name: &str| {
+        let set = |v: &String| !v.is_empty();
+        env::var(name)
+            .ok()
+            .filter(set)
+            .or_else(|| file.get(name).cloned().filter(set))
+    };
     let endpoint = read("R2_ENDPOINT").or_else(|| {
         read("R2_ACCOUNT_ID").map(|id| format!("https://{id}.r2.cloudflarestorage.com"))
     });
@@ -74,8 +145,12 @@ pub fn r2_from_env() -> Result<AmazonS3> {
         read("R2_ACCESS_KEY_ID"),
         read("R2_SECRET_ACCESS_KEY"),
     ) else {
+        let place = path.map_or("environment variables".to_string(), |p| {
+            p.display().to_string()
+        });
         bail!(
-            "publish needs these environment variables: R2_ACCOUNT_ID, R2_BUCKET, R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY"
+            "publish needs {} in {place}, one per line as NAME=value",
+            SETTINGS.join(", ")
         );
     };
     AmazonS3Builder::new()
@@ -268,5 +343,22 @@ pub fn git_program() -> &'static str {
         "/usr/bin/git"
     } else {
         "git"
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::parse_settings;
+
+    #[test]
+    fn settings_files_allow_comments_export_and_quotes() {
+        let settings = parse_settings(
+            "# R2\n\nR2_BUCKET=photos\nexport R2_ACCOUNT_ID = abc123\nR2_ACCESS_KEY_ID=\"key\"\nR2_SECRET_ACCESS_KEY='a=b'\nnot a setting\n",
+        );
+        assert_eq!(settings["R2_BUCKET"], "photos");
+        assert_eq!(settings["R2_ACCOUNT_ID"], "abc123");
+        assert_eq!(settings["R2_ACCESS_KEY_ID"], "key");
+        assert_eq!(settings["R2_SECRET_ACCESS_KEY"], "a=b");
+        assert_eq!(settings.len(), 4);
     }
 }

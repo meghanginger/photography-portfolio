@@ -28,13 +28,16 @@ Run it anywhere inside the repo. It finds the folder that holds `content/`.
 
 ## publish
 
-Needs these environment variables. Never put them in a file in the repo.
+Needs four settings. Keep them in `~/.config/studio/.env`, outside the repo, one per line:
 
-| Variable | Value |
-|---|---|
-| `R2_ACCOUNT_ID` | Cloudflare account ID |
-| `R2_BUCKET` | Bucket name |
-| `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` | An R2 API token limited to that bucket, with object read and write |
+```sh
+R2_ACCOUNT_ID=...          # Cloudflare account ID
+R2_BUCKET=...              # bucket name
+R2_ACCESS_KEY_ID=...       # from an R2 API token limited to that bucket,
+R2_SECRET_ACCESS_KEY=...   # with object read and write
+```
+
+Make it readable only by you with `chmod 600 ~/.config/studio/.env`. An environment variable with the same name overrides the file, and `STUDIO_ENV_FILE` points studio at a different file.
 
 It must run on `main` with nothing else staged, and stops if unpushed commits change anything outside `content/`.
 Draft posts are skipped: their photos are not uploaded, and neither the posts nor their manifest entries are committed.
