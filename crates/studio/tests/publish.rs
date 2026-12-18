@@ -9,7 +9,7 @@ use std::process::Command;
 use std::sync::{Arc, Mutex};
 use std::thread;
 
-use common::{add_post, assert_success, empty_site, studio_with_env};
+use common::{add_post, assert_success, empty_site, settings_file, studio_with_env};
 
 /// A stand-in for R2: answers the S3 requests studio makes (HEAD and PUT)
 /// and keeps uploaded objects in memory.
@@ -254,4 +254,30 @@ fn publish_needs_main_credentials_and_nothing_else_staged() {
     let output = studio_with_env(root, &["publish"], &r2.env());
     assert!(String::from_utf8_lossy(&output.stderr).contains("publish commits to main"));
     assert!(r2.keys().is_empty());
+}
+
+#[test]
+fn publish_reads_settings_from_the_settings_file() {
+    let r2 = FakeR2::start();
+    let (site, _remote) = site_with_remote();
+    let root = site.path();
+    add_post(root, "winter-light", false, &["small.png"]);
+
+    // Every setting in the file, and an empty variable that must not hide one.
+    let lines: Vec<String> = r2.env().iter().map(|(k, v)| format!("{k}={v}")).collect();
+    let file = settings_file(root);
+    fs::write(&file, format!("# Test settings\n{}\n", lines.join("\n"))).unwrap();
+    fs::set_permissions(&file, std::os::unix::fs::PermissionsExt::from_mode(0o600)).unwrap();
+    let output = studio_with_env(root, &["publish"], &[("R2_BUCKET", "")]);
+    assert_success(&output);
+    assert!(!r2.keys().is_empty(), "nothing was uploaded");
+
+    // A variable that is set wins over the file. This one points nowhere,
+    // so a new photo cannot be uploaded.
+    add_post(root, "spring", false, &["display-p3.jpg"]);
+    let output = studio_with_env(root, &["publish"], &[("R2_ENDPOINT", "http://127.0.0.1:9")]);
+    assert!(
+        !output.status.success(),
+        "an environment variable must override the file"
+    );
 }

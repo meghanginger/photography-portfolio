@@ -36,10 +36,6 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - run: ./check
       - uses: actions/upload-artifact@v4
-        with:
-          name: dist
-          path: site/dist
-      - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: screenshots
@@ -65,10 +61,12 @@ jobs:
           cache-dependency-path: site/package-lock.json
       - run: npm ci
         working-directory: site
-      - uses: actions/download-artifact@v4
-        with:
-          name: dist
-          path: site/dist
+      # Tests use a build that serves photos from the site itself. The live
+      # site and previews load them from R2 instead, so build again for that.
+      - run: npm run build
+        working-directory: site
+        env:
+          IMAGE_BASE: https://img.meghanavery.com
       - name: Deploy
         working-directory: site
         run: |
