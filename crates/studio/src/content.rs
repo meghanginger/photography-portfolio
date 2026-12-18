@@ -31,14 +31,17 @@ pub struct Original {
     pub path: PathBuf,
 }
 
-/// Every original photo in a post folder or in `content/portfolio/`, sorted by key.
+/// Every original photo in a post folder, `content/portfolio/` or
+/// `content/about/`, sorted by key.
 pub fn find_originals(content: &Path) -> Result<Vec<Original>> {
     let mut folders = Vec::new();
     for slug in post_slugs(content)? {
         folders.push(format!("posts/{slug}"));
     }
-    if content.join("portfolio").is_dir() {
-        folders.push("portfolio".to_string());
+    for folder in ["portfolio", "about"] {
+        if content.join(folder).is_dir() {
+            folders.push(folder.to_string());
+        }
     }
 
     let mut originals = Vec::new();
@@ -133,7 +136,7 @@ fn parse_yaml(text: &str) -> Result<Yaml> {
 }
 
 /// Every manifest key the text refers to: covers and image links in posts,
-/// and entries in `portfolio.yaml`.
+/// entries in `portfolio.yaml`, and image links on the about page.
 pub fn referenced_keys(content: &Path) -> Result<BTreeSet<String>> {
     let mut keys = BTreeSet::new();
     for slug in post_slugs(content)? {
@@ -152,6 +155,12 @@ pub fn referenced_keys(content: &Path) -> Result<BTreeSet<String>> {
     }
     for name in portfolio_files(content)? {
         keys.insert(format!("portfolio/{name}"));
+    }
+    let about = content.join("about").join("index.md");
+    if about.is_file() {
+        for name in image_links(&fs::read_to_string(&about)?) {
+            keys.insert(format!("about/{name}"));
+        }
     }
     Ok(keys)
 }

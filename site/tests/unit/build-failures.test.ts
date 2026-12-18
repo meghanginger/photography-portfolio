@@ -13,7 +13,7 @@ const good = { title: 'Test', date: '2027-01-10', summary: 'A summary.', cover: 
 
 const goodPortfolio = '- file: 01.jpg\n  alt: A hill\n  caption: First\n- file: 02.jpg\n  alt: A field\n';
 
-function build(body: string, fields: Partial<typeof good> = good, portfolio = goodPortfolio) {
+function build(body: string, fields: Partial<typeof good> = good, portfolio = goodPortfolio, about = 'Text.') {
   const root = mkdtempSync(join(tmpdir(), 'site-test-'));
   folders.push(root);
   const post = join(root, 'content/posts/test-essay');
@@ -22,9 +22,10 @@ function build(body: string, fields: Partial<typeof good> = good, portfolio = go
   writeFileSync(join(post, 'index.md'), `---\n${frontmatter}\n---\n\n${body}\n`);
   mkdirSync(join(root, 'content/portfolio'));
   writeFileSync(join(root, 'content/portfolio/portfolio.yaml'), portfolio);
-  writeFileSync(join(root, 'content/about.md'), '---\ntitle: About\ndescription: About.\n---\n\nText.\n');
+  mkdirSync(join(root, 'content/about'));
+  writeFileSync(join(root, 'content/about/index.md'), `---\ntitle: About\ndescription: About.\n---\n\n${about}\n`);
   const photos = Object.fromEntries(
-    ['01', '02', '03'].flatMap((n) => [`posts/test-essay/${n}.jpg`, `portfolio/${n}.jpg`]).map((key) => [key, photo]),
+    ['01', '02', '03'].flatMap((n) => [`posts/test-essay/${n}.jpg`, `portfolio/${n}.jpg`, `about/${n}.jpg`]).map((key) => [key, photo]),
   );
   writeFileSync(join(root, 'content/manifest.json'), JSON.stringify({ version: 1, photos }));
 
@@ -36,6 +37,7 @@ function build(body: string, fields: Partial<typeof good> = good, portfolio = go
     output: run.stdout + run.stderr,
     html: read('posts/test-essay.html'),
     portfolio: read('portfolio.html'),
+    about: read('about.html'),
     feed: read('rss.xml'),
   };
 }
@@ -141,4 +143,19 @@ test('a misspelt portfolio field fails', () => {
   expect(ok).toBe(false);
   expect(output).toContain('content/portfolio/portfolio.yaml');
   expect(output).toContain('captoin');
+});
+
+test('the about page can show photos in every layout', () => {
+  const { ok, output, about } = build('Text.', good, goodPortfolio, 'Hello.\n\n![Me at work](01.jpg "Caption")\n\n:::pair\n![A](02.jpg)\n![B](03.jpg)\n:::');
+  expect(ok, output).toBe(true);
+  expect(about).toContain('alt="Me at work"');
+  expect(about).toContain('<figcaption>Caption</figcaption>');
+  expect(about).toContain('class="photos pair"');
+});
+
+test('an about photo missing from the manifest fails', () => {
+  const { ok, output } = build('Text.', good, goodPortfolio, '![Me at work](99.jpg)');
+  expect(ok).toBe(false);
+  expect(output).toContain('content/about/index.md');
+  expect(output).toContain('about/99.jpg');
 });

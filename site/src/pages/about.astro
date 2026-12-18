@@ -3,7 +3,7 @@ import { getEntry, render } from 'astro:content';
 import Page from '../layouts/Page.astro';
 
 const about = await getEntry('pages', 'about');
-if (!about) throw new Error('content/about.md is missing.');
+if (!about) throw new Error('content/about/index.md is missing.');
 const { Content } = await render(about);
 ---
 

@@ -296,6 +296,29 @@ fn portfolio_photos_are_built() {
     );
 }
 
+#[test]
+fn about_page_photos_are_built_and_kept_while_used() {
+    let site = empty_site();
+    let about = site.path().join("content/about");
+    fs::create_dir_all(&about).unwrap();
+    fs::copy(fixture("small.png"), about.join("me.png")).unwrap();
+    fs::write(
+        about.join("index.md"),
+        "---\ntitle: About\ndescription: About.\n---\n\n![Me at work](me.png)\n",
+    )
+    .unwrap();
+    studio_ok(site.path(), &["build"]);
+    assert_eq!(
+        manifest(site.path())["photos"]["about/me.png"]["sizes"],
+        json!([300])
+    );
+
+    // Still used, so kept even when the original is not on this computer.
+    fs::remove_file(about.join("me.png")).unwrap();
+    studio_ok(site.path(), &["build"]);
+    assert!(manifest(site.path())["photos"]["about/me.png"].is_object());
+}
+
 fn contains(haystack: &[u8], needle: &[u8]) -> bool {
     haystack.windows(needle.len()).any(|w| w == needle)
 }
