@@ -18,10 +18,10 @@ const posts = defineCollection({
   }),
 });
 
-// Single pages such as content/about.md. Their photos go in the manifest under
-// their bare file name, for example "portrait.jpg".
+// The about page: content/about/index.md, with its photos beside it. They go in
+// the manifest as "about/<file>", the way an essay's go in as "posts/<slug>/<file>".
 const pages = defineCollection({
-  loader: glob({ base: CONTENT_DIR, pattern: 'about.md' }),
+  loader: glob({ base: `${CONTENT_DIR}/about`, pattern: 'index.md', generateId: () => 'about' }),
   schema: z.strictObject({
     title: z.string().trim().min(1),
     description: z.string().trim().min(1),

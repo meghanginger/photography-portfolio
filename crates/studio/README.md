@@ -13,10 +13,10 @@ Run it anywhere inside the repo. It finds the folder that holds `content/`.
 
 ## build
 
-- Reads every JPEG, PNG and TIFF in a post folder or in `content/portfolio/`.
+- Reads every JPEG, PNG and TIFF in a post folder, in `content/portfolio/` and in `content/about/`.
 - Writes `images/<hash>/<size>.avif` and `.jpg` (git ignores `images/`) and updates `content/manifest.json`.
 - The hash covers the original and the settings in `src/settings.rs`. A photo whose hash and files are already there takes no work.
-- A manifest entry stays while a post or `portfolio.yaml` still uses it, even without the original on this computer. Otherwise it is removed.
+- A manifest entry stays while a post, `portfolio.yaml` or the about page still uses it, even without the original on this computer. Otherwise it is removed.
 
 `portfolio.yaml` is a list. Each item is a file name or a map with a `file` key:
 
