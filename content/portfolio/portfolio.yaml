@@ -1,0 +1,41 @@
+# The portfolio, shown on /portfolio in the order written here.
+#
+# Each photo is one entry starting with "- file:":
+#
+#   - file: 01.jpg                    the photo, in this folder (required)
+#     alt: What the photo shows       for people who cannot see it (required)
+#     caption: Optional grey text     shown under the photo (optional)
+#
+# The photo files sit in this folder but are ignored by git. "studio build"
+# adds them to content/manifest.json as "portfolio/<file>". The build stops,
+# naming this file and the photo, if a photo is not in the manifest or its
+# alt text is empty.
+#
+# Everything below is a placeholder: grey shapes standing in for real photos.
+
+- file: 01.jpg
+  alt: "Placeholder: a pale sun above a dark horizon, landscape"
+  caption: Placeholder. Real photographs will replace these grey shapes.
+
+- file: 02.jpg
+  alt: "Placeholder: a pale sun above dark ground, portrait"
+
+- file: 03.jpg
+  alt: "Placeholder: a pale sun above a dark horizon, square"
+  caption: Placeholder caption
+
+- file: 04.jpg
+  alt: "Placeholder: a wide panorama with a dark band along the bottom"
+
+- file: 05.jpg
+  alt: "Placeholder: a pale sun above a dark horizon, landscape"
+
+- file: 06.jpg
+  alt: "Placeholder: a pale sun above dark ground, portrait"
+  caption: Placeholder caption
+
+- file: 07.jpg
+  alt: "Placeholder: a pale sun above a dark horizon, wide landscape"
+
+- file: 08.jpg
+  alt: "Placeholder: a pale sun above dark ground, portrait"

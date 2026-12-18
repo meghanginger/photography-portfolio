@@ -1,6 +1,6 @@
 import type { Photo } from './manifest.ts';
 
-export type Layout = 'column' | 'full' | 'pair' | 'grid';
+export type Layout = 'column' | 'full' | 'pair' | 'grid' | 'portfolio';
 
 /** How wide each layout is on screen, so browsers download a sensible size. */
 const DISPLAY_WIDTH: Record<Layout, string> = {
@@ -8,6 +8,7 @@ const DISPLAY_WIDTH: Record<Layout, string> = {
   full: '(min-width: 1240px) 1200px, calc(100vw - 40px)',
   pair: '(min-width: 1240px) 590px, (min-width: 640px) 50vw, calc(100vw - 40px)',
   grid: '(min-width: 1240px) 400px, (min-width: 640px) 33vw, calc(100vw - 40px)',
+  portfolio: '(min-width: 1240px) 1200px, calc(100vw - 40px)',
 };
 
 /**

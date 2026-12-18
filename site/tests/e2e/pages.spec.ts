@@ -13,6 +13,15 @@ for (const path of pages) {
     page.on('console', (m) => m.type() === 'error' && problems.push(m.text()));
     page.on('pageerror', (e) => problems.push(e.message));
     page.on('response', (r) => r.status() >= 400 && problems.push(`${r.status()} ${r.url()}`));
+    // Pages must work from this build alone, so nothing may come from elsewhere,
+    // such as photos on R2. Build with the default IMAGE_BASE to test.
+    await page.route(
+      (url) => url.origin !== new URL(info.project.use.baseURL!).origin,
+      (route) => {
+        problems.push(`request outside the site: ${route.request().url()}`);
+        return route.abort();
+      },
+    );
 
     await page.goto(path);
     await expect(page.locator('h1')).toHaveCount(1);
@@ -29,8 +38,8 @@ for (const path of pages) {
       expect(Math.abs(stretch - 1)).toBeLessThan(0.02);
     }
 
-    // Everything in an essay shares one centre line.
-    const offCentre = await page.locator('.essay > *').evaluateAll((items) =>
+    // Everything in an essay or the portfolio shares one centre line.
+    const offCentre = await page.locator('.essay > *, .portfolio > *').evaluateAll((items) =>
       items
         .map((item) => item.getBoundingClientRect())
         .map((box) => Math.abs(box.left + box.width / 2 - document.documentElement.clientWidth / 2))
@@ -50,6 +59,26 @@ for (const path of pages) {
     await page.screenshot({ path: `test-results/screenshots/${info.project.name}${path === '/' ? '/home' : path}.png`, fullPage: true });
   });
 }
+
+test('the menu links to every section and marks the current one', async ({ page }) => {
+  for (const [path, current] of [['/', 'Essays'], ['/posts/placeholder-essay', 'Essays'], ['/portfolio', 'Portfolio'], ['/about', 'About']]) {
+    await page.goto(path!);
+    const menu = page.getByRole('navigation', { name: 'Main' });
+    await expect(menu.getByRole('link')).toHaveText(['Essays', 'Portfolio', 'About']);
+    await expect(menu.locator('[aria-current="page"]')).toHaveText(current!);
+  }
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Essays' }).click();
+  await expect(page).toHaveURL(/\/$/);
+});
+
+test('the feed is served as RSS and links to the essays', async ({ request }) => {
+  const response = await request.get('/rss.xml');
+  expect(response.status()).toBe(200);
+  expect(response.headers()['content-type']).toMatch(/xml/);
+  const feed = await response.text();
+  expect(feed).toContain('<rss version="2.0">');
+  expect(feed).toContain('<link>https://meghanavery.com/posts/placeholder-essay</link>');
+});
 
 test('an unknown address shows the 404 page', async ({ page }) => {
   const response = await page.goto('/nothing-here');

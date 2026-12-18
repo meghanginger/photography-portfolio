@@ -1,0 +1,23 @@
+---
+import Page from '../layouts/Page.astro';
+import Picture from '../components/Picture.astro';
+import { loadManifest } from '../lib/manifest.ts';
+import { loadPortfolio } from '../lib/portfolio.ts';
+import { CONTENT_DIR, IMAGE_BASE, MANIFEST_PATH } from '../lib/settings.ts';
+
+const photos = loadPortfolio(CONTENT_DIR, loadManifest(MANIFEST_PATH), IMAGE_BASE);
+---
+
+<Page title="Portfolio" description="Selected photographs by Meghan Avery." path="/portfolio">
+  <h1 class="visually-hidden">Portfolio</h1>
+  <div class="portfolio">
+    {
+      photos.map(({ alt, caption, picture }, index) => (
+        <figure class="photo" style={`--ratio: ${picture.ratio}`}>
+          <Picture data={picture} alt={alt} eager={index === 0} />
+          {caption && <figcaption>{caption}</figcaption>}
+        </figure>
+      ))
+    }
+  </div>
+</Page>

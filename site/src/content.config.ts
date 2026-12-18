@@ -18,4 +18,14 @@ const posts = defineCollection({
   }),
 });
 
-export const collections = { posts };
+// Single pages such as content/about.md. Their photos go in the manifest under
+// their bare file name, for example "portrait.jpg".
+const pages = defineCollection({
+  loader: glob({ base: CONTENT_DIR, pattern: 'about.md' }),
+  schema: z.strictObject({
+    title: z.string().trim().min(1),
+    description: z.string().trim().min(1),
+  }),
+});
+
+export const collections = { posts, pages };
