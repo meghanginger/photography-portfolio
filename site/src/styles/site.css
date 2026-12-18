@@ -1,0 +1,181 @@
+:root {
+  --text: #1c1c1b;
+  --quiet: #666664;
+  --column: 680px;
+  --wide: 1200px;
+  --edge: 20px;
+  --gap: 20px;
+  --space: clamp(3rem, 7vw, 5.5rem);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--text);
+  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+}
+
+header.site {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 1.75rem var(--edge) var(--space);
+  max-width: calc(var(--wide) + 2 * var(--edge));
+  margin: 0 auto;
+}
+
+.name {
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+
+main {
+  padding: 0 var(--edge) var(--space);
+}
+
+/* Everything sits in one centred column unless a layout below widens it. */
+main > *,
+.essay > * {
+  max-width: var(--column);
+  margin-inline: auto;
+}
+
+main > .essay {
+  max-width: none;
+}
+
+h1,
+h2 {
+  font-weight: 400;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  margin-block: 0 0.5rem;
+}
+
+.date {
+  color: var(--quiet);
+  font-size: 1rem;
+  margin-block: 0 2.5rem;
+}
+
+.entry {
+  margin-bottom: var(--space);
+}
+
+.entry h2 {
+  font-size: 1.6rem;
+  margin: 1.25rem 0 0;
+}
+
+.entry h2 a {
+  text-decoration: none;
+}
+
+.entry h2 a:hover {
+  text-decoration: underline;
+}
+
+.entry .date {
+  margin-bottom: 0.5rem;
+}
+
+.entry p:last-child {
+  margin: 0;
+}
+
+/* Photos are never cropped: width is limited, and height always follows. */
+.photo {
+  margin: 0;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.photo figcaption {
+  margin-top: 0.6rem;
+  color: var(--quiet);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.essay > .photo,
+.essay > .photos {
+  margin: var(--space) auto;
+}
+
+/* Keep a tall photo within the height of the window. */
+.essay > .photo.column,
+.entry > .photo {
+  max-width: min(var(--column), 88vh * var(--ratio));
+}
+
+.essay > .photo.full {
+  max-width: min(var(--wide), 92vh * var(--ratio));
+}
+
+.essay > .photos {
+  max-width: var(--wide);
+  display: grid;
+  gap: var(--space) var(--gap);
+}
+
+@media (min-width: 640px) {
+  .essay > .photos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--gap);
+  }
+
+  /* Widths in proportion to shape give every photo in a row the same height. */
+  .photos .photo {
+    flex: var(--ratio) 1 0;
+    min-width: 0;
+  }
+
+  .photos.grid .photo {
+    flex-basis: calc(var(--ratio) * 220px);
+  }
+}
+
+.visually-hidden,
+.skip:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip:focus {
+  position: absolute;
+  top: 0.5rem;
+  left: var(--edge);
+  padding: 0.25rem 0.5rem;
+  background: #fff;
+}

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "photos": {
+    "posts/placeholder-essay/01.jpg": {
+      "hash": "5bae866d",
+      "width": 1600,
+      "height": 1067,
+      "colour": "#9d9d9b",
+      "sizes": [
+        480,
+        800,
+        1200,
+        1600
+      ]
+    },
+    "posts/placeholder-essay/02.jpg": {
+      "hash": "0f918ccd",
+      "width": 1600,
+      "height": 1067,
+      "colour": "#7d7d7b",
+      "sizes": [
+        480,
+        800,
+        1200,
+        1600
+      ]
+    },
+    "posts/placeholder-essay/03.jpg": {
+      "hash": "496a5aed",
+      "width": 1067,
+      "height": 1600,
+      "colour": "#6b6b69",
+      "sizes": [
+        480,
+        800,
+        1200,
+        1600
+      ]
+    },
+    "posts/placeholder-essay/04.jpg": {
+      "hash": "68f6606a",
+      "width": 1067,
+      "height": 1600,
+      "colour": "#b4b4b1",
+      "sizes": [
+        480,
+        800,
+        1200,
+        1600
+      ]
+    }
+  }
+}

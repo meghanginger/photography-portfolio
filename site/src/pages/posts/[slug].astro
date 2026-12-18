@@ -1,0 +1,22 @@
+---
+import { render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import { formatDate, getPosts, isoDate, type Post } from '../../lib/posts.ts';
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: Post };
+const { Content } = await render(post);
+---
+
+<Page title={post.data.title} description={post.data.summary} path={`/posts/${post.id}`}>
+  <article class="essay">
+    <h1>{post.data.title}</h1>
+    <p class="date">
+      <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+    </p>
+    <Content />
+  </article>
+</Page>

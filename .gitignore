@@ -1,0 +1,26 @@
+node_modules/
+dist/
+.astro/
+.cloudflare/
+.wrangler/
+test-results/
+playwright-report/
+.DS_Store
+
+# Secrets never enter the repo
+.env
+.env.*
+.dev.vars*
+
+# Personal Claude Code settings
+.claude/settings.local.json
+
+# Original photos stay on the laptop and are backed up elsewhere
+content/**/*.jpg
+content/**/*.jpeg
+content/**/*.png
+content/**/*.tif
+content/**/*.tiff
+
+# The spec is private and stays on the laptop
+/SPEC.md
