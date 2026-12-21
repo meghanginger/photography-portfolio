@@ -186,7 +186,7 @@ main > .portfolio {
 
 .portfolio a {
   display: block;
-  cursor: zoom-in;
+  cursor: pointer;
 }
 
 @media (min-width: 640px) {

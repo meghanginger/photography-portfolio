@@ -116,7 +116,9 @@ test('the portfolio keeps its order, alt text and captions', () => {
   expect(ok, output).toBe(true);
   expect(portfolio.indexOf('alt="A field"')).toBeGreaterThan(-1);
   expect(portfolio.indexOf('alt="A field"')).toBeLessThan(portfolio.indexOf('alt="A hill"'));
-  expect(portfolio).toContain('<figcaption>Last</figcaption>');
+  // Captions go to the full-screen viewer (in its data, escaped), not under the photos.
+  expect(portfolio).not.toContain('<figcaption');
+  expect(portfolio).toContain('&quot;caption&quot;:[0,&quot;Last&quot;]');
 });
 
 test('a portfolio photo missing from the manifest fails', () => {

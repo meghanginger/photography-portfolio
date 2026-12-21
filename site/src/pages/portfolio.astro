@@ -14,13 +14,13 @@ const viewer = photos.map(({ alt, caption, full }) => ({ alt, caption, full }));
   <h1 class="visually-hidden">Portfolio</h1>
   <div class="portfolio">
     {
-      photos.map(({ alt, caption, picture, full }, index) => (
+      photos.map(({ alt, picture, full }, index) => (
+        // Captions show only in the full-screen viewer, so the mosaic is photos alone.
         <figure class="photo" style={`--ratio: ${picture.ratio}`}>
           {/* Without JavaScript, the link opens the largest photo on its own. */}
           <a href={full.src} data-viewer={index} aria-haspopup="dialog">
             <Picture data={picture} alt={alt} eager={index < 3} />
           </a>
-          {caption && <figcaption>{caption}</figcaption>}
         </figure>
       ))
     }
