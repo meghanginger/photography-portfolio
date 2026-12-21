@@ -16,6 +16,7 @@ const posts = (await getPosts()).map((post) => {
 
 <Page title="Collections" description="Collections of photographs by Meghan Avery." path="/collections">
   <h1 class="visually-hidden">Collections</h1>
+  {posts.length === 0 && <p class="date">Collections are on the way.</p>}
   {
     posts.map(({ id, data, cover }, index) => (
       <article class="entry">

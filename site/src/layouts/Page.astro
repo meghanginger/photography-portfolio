@@ -1,5 +1,6 @@
 ---
 import '../styles/site.css';
+import { getPosts } from '../lib/posts.ts';
 import { SITE_NAME, SITE_URL } from '../lib/settings.ts';
 
 interface Props {
@@ -11,9 +12,14 @@ interface Props {
 const { title, description, path } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE_NAME}` : SITE_NAME;
 
+// Collections appears in the menu only once one is published, so visitors
+// never find an empty page. (In `npm run dev`, drafts count, to preview it.)
+const hasCollections = (await getPosts()).length > 0;
 const menu = [
   { href: '/', label: 'Portfolio', current: (p: string) => p === '/' },
-  { href: '/collections', label: 'Collections', current: (p: string) => p === '/collections' || p.startsWith('/posts/') },
+  ...(hasCollections
+    ? [{ href: '/collections', label: 'Collections', current: (p: string) => p === '/collections' || p.startsWith('/posts/') }]
+    : []),
   { href: '/about', label: 'About', current: (p: string) => p === '/about' },
 ];
 // The build writes files such as /index.html and /about.html.
