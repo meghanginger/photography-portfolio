@@ -89,4 +89,5 @@ The about page has no draft setting: whatever is in `content/about/` goes out wi
 
 - `content/portfolio/portfolio.yaml` lists the photos. Its top explains each field. A photo shows only once it is in this list and `studio build` has run.
 - The page is a mosaic of whole photos: 1 column on phones, 2 on tablets, 3 on wider screens. The columns fill top to bottom, so in the list the first photos run down the left column, then the next column, and so on.
+- Captions show only when a photo is opened full screen, not in the mosaic.
 - Clicking a photo shows it full screen over the page. Arrow keys, swiping and the Previous and Next buttons move through the list in order; Escape, Close or a click beside the photo closes it.

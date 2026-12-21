@@ -1,6 +1,12 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { servePhotos } from './photos.ts';
+import { loadManifest } from '../../src/lib/manifest.ts';
+import { loadPortfolio } from '../../src/lib/portfolio.ts';
+import { CONTENT_DIR, IMAGE_BASE, MANIFEST_PATH } from '../../src/lib/settings.ts';
+
+// The photos as listed in portfolio.yaml, so tests follow whatever is there.
+const listed = loadPortfolio(CONTENT_DIR, loadManifest(MANIFEST_PATH), IMAGE_BASE);
 
 test.beforeEach(async ({ page }) => {
   await servePhotos(page);
@@ -52,6 +58,23 @@ test('clicking a photo shows it full screen over the page', async ({ page }) => 
   const { violations } = await new AxeBuilder({ page }).include('dialog').analyze();
   expect(violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id)).toEqual([]);
   await page.screenshot({ path: `test-results/screenshots/${test.info().project.name}/portfolio-viewer.png` });
+});
+
+test('captions show only in the viewer, and photos show a pointing hand', async ({ page }) => {
+  await expect(page.locator('.portfolio figcaption')).toHaveCount(0);
+  await expect(page.locator('.portfolio a').first()).toHaveCSS('cursor', 'pointer');
+
+  for (const [index, { caption }] of listed.entries()) {
+    if (!caption) continue;
+    await page.locator(`a[data-viewer="${index}"]`).click();
+    await expect(viewer(page).locator('figcaption')).toHaveText(caption);
+    await page.keyboard.press('Escape');
+  }
+  const uncaptioned = listed.findIndex(({ caption }) => !caption);
+  if (uncaptioned >= 0) {
+    await page.locator(`a[data-viewer="${uncaptioned}"]`).click();
+    await expect(viewer(page).locator('figcaption')).toHaveCount(0);
+  }
 });
 
 test('arrow keys move between photos and wrap at the ends', async ({ page }) => {
