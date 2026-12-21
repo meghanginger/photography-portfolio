@@ -6,8 +6,8 @@ export const SITE_URL = 'https://meghanavery.com';
 /**
  * Where photos are served from. Set IMAGE_BASE when building to change it,
  * for example IMAGE_BASE=https://img.meghanavery.com for production. The
- * default, /img, serves the placeholders in site/public/img, which is also
- * what the tests use, so they never depend on R2 being online.
+ * default, /img, serves studio's output from images/ in `npm run dev`, and
+ * is what the tests use, so they never depend on R2 being online.
  */
 export const IMAGE_BASE = imageBase(process.env.IMAGE_BASE || '/img');
 

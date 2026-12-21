@@ -8,8 +8,8 @@ import { LOCAL_IMAGES_DIR, MANIFEST_PATH } from '../../src/lib/settings.ts';
 /**
  * Real photos exist only on the owner's Mac (in images/) and on R2, so on
  * GitHub the tests would see broken images. Each photo request is answered
- * with the first of: the file the site serves (the placeholders), the file
- * studio made, or a plain stand-in with the photo's exact shape and colour,
+ * with the first of: a file the site serves, the file studio made, or a
+ * plain stand-in with the photo's exact shape and colour,
  * so layout checks still mean something.
  */
 export async function servePhotos(page: Page) {
