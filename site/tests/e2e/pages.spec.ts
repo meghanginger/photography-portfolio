@@ -93,3 +93,22 @@ test('an unknown address shows the 404 page', async ({ page }) => {
   expect(response?.status()).toBe(404);
   await expect(page.locator('h1')).toHaveText('Page not found');
 });
+
+test('Cutive Mono loads from this site for everything but running text', async ({ page }) => {
+  const fonts: string[] = [];
+  page.on('response', (r) => r.url().includes('/fonts/') && fonts.push(`${r.status()} ${new URL(r.url()).pathname}`));
+  for (const path of ['/', ...essays, '/about']) {
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    expect(await page.evaluate(() => document.fonts.check('16px "Cutive Mono"')), 'font loaded').toBe(true);
+    const family = (selector: string) => page.locator(selector).first().evaluate((e) => getComputedStyle(e).fontFamily);
+    for (const selector of ['.name', '.menu a', 'h1:not(.visually-hidden), h2']) {
+      if ((await page.locator(selector).count()) > 0) expect(await family(selector), selector).toMatch(/^"?Cutive Mono/);
+    }
+    // Running text keeps the serif.
+    for (const selector of ['.essay p:not(.date)', '.entry p:not(.date)']) {
+      if ((await page.locator(selector).count()) > 0) expect(await family(selector), selector).not.toMatch(/Cutive Mono/);
+    }
+  }
+  expect(fonts).toContain('200 /fonts/cutive-mono-v23-latin.woff2');
+});
