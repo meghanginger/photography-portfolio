@@ -64,7 +64,7 @@ Refer to a photo by its file name, such as `01.jpg`. It must be in the same fold
 
 ## Rules for every layout
 
-- **Never cropped,** in any layout or on the homepage.
+- **Never cropped,** in any layout or on the Collections page.
 - **Alt text is required.** The words in `![…]` describe the photo for people who cannot see it.
 - **Captions are optional.** Add text in quotes after the file name. It appears small and grey under the photo.
 - **The same photo can be used more than once,** but only from its own folder.
@@ -80,7 +80,7 @@ The build stops, naming the file and line, when:
 
 ## Essays only
 
-- `cover: 01.jpg` in the header sets the homepage photo, shown at text-column width. It does not have to appear in the essay itself.
+- `cover: 01.jpg` in the header sets the photo shown for it on the Collections page, shown at text-column width. It does not have to appear in the essay itself.
 - `draft: true` shows the essay in `npm run dev` only. `studio publish` neither uploads its photos nor commits it.
 
 The about page has no draft setting: whatever is in `content/about/` goes out with the next `studio publish`.
@@ -88,6 +88,6 @@ The about page has no draft setting: whatever is in `content/about/` goes out wi
 ## The portfolio
 
 - `content/portfolio/portfolio.yaml` lists the photos. Its top explains each field. A photo shows only once it is in this list and `studio build` has run.
-- The page is a mosaic of whole photos: 1 column on phones, 2 on tablets, 3 on wider screens. The columns fill top to bottom, so in the list the first photos run down the left column, then the next column, and so on.
+- The portfolio is the home page: a mosaic of whole photos: 1 column on phones, 2 on tablets, 3 on wider screens. The columns fill top to bottom, so in the list the first photos run down the left column, then the next column, and so on.
 - Captions show only when a photo is opened full screen, not in the mosaic.
 - Clicking a photo shows it full screen over the page. Arrow keys, swiping and the Previous and Next buttons move through the list in order; Escape, Close or a click beside the photo closes it.

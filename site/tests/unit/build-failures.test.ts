@@ -36,7 +36,7 @@ function build(body: string, fields: Partial<typeof good> = good, portfolio = go
     ok: run.status === 0,
     output: run.stdout + run.stderr,
     html: read('posts/test-essay.html'),
-    portfolio: read('portfolio.html'),
+    portfolio: read('index.html'), // the portfolio is the home page
     about: read('about.html'),
     feed: read('rss.xml'),
   };

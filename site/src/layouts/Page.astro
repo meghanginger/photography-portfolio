@@ -12,8 +12,8 @@ const { title, description, path } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE_NAME}` : SITE_NAME;
 
 const menu = [
-  { href: '/', label: 'Collections', current: (p: string) => p === '/' || p.startsWith('/posts/') },
-  { href: '/portfolio', label: 'Portfolio', current: (p: string) => p === '/portfolio' },
+  { href: '/', label: 'Portfolio', current: (p: string) => p === '/' },
+  { href: '/collections', label: 'Collections', current: (p: string) => p === '/collections' || p.startsWith('/posts/') },
   { href: '/about', label: 'About', current: (p: string) => p === '/about' },
 ];
 // The build writes files such as /index.html and /about.html.
