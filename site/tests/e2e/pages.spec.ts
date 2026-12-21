@@ -10,6 +10,9 @@ const pages = readdirSync('dist', { recursive: true, encoding: 'utf8' })
   .filter((file) => file.endsWith('.html') && file !== '404.html')
   .map((file) => `/${file.replace(/\.html$/, '').replace(/(^|\/)index$/, '')}`);
 
+// The published essays, whatever they are, so these tests follow the content.
+const essays = pages.filter((path) => path.startsWith('/posts/'));
+
 for (const path of pages) {
   test(`${path} renders cleanly`, async ({ page }, info) => {
     const problems: string[] = [];
@@ -64,7 +67,8 @@ for (const path of pages) {
 }
 
 test('the menu links to every section and marks the current one', async ({ page }) => {
-  for (const [path, current] of [['/', 'Essays'], ['/posts/placeholder-essay', 'Essays'], ['/portfolio', 'Portfolio'], ['/about', 'About']]) {
+  const sections = [['/', 'Essays'], ...essays.map((path) => [path, 'Essays']), ['/portfolio', 'Portfolio'], ['/about', 'About']];
+  for (const [path, current] of sections) {
     await page.goto(path!);
     const menu = page.getByRole('navigation', { name: 'Main' });
     await expect(menu.getByRole('link')).toHaveText(['Essays', 'Portfolio', 'About']);
@@ -74,13 +78,14 @@ test('the menu links to every section and marks the current one', async ({ page 
   await expect(page).toHaveURL(/\/$/);
 });
 
-test('the feed is served as RSS and links to the essays', async ({ request }) => {
+test('the feed is served as RSS and links to every published essay', async ({ request }) => {
   const response = await request.get('/rss.xml');
   expect(response.status()).toBe(200);
   expect(response.headers()['content-type']).toMatch(/xml/);
   const feed = await response.text();
   expect(feed).toContain('<rss version="2.0">');
-  expect(feed).toContain('<link>https://meghanavery.com/posts/placeholder-essay</link>');
+  for (const path of essays) expect(feed).toContain(`<link>https://meghanavery.com${path}</link>`);
+  expect(feed.match(/<item>/g) ?? []).toHaveLength(essays.length);
 });
 
 test('an unknown address shows the 404 page', async ({ page }) => {
