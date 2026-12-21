@@ -7,8 +7,7 @@ const TYPES: Record<string, string> = { '.avif': 'image/avif', '.jpg': 'image/jp
 /**
  * Lets `npm run dev` show the photos `studio build` made, from `images/` at
  * the root of the repo. Requests for anything not there fall through to
- * `site/public`, which holds the placeholders. Production never uses this:
- * it loads photos from R2.
+ * `site/public`. Production never uses this: it loads photos from R2.
  */
 export function localImages(base: string, folder: string): Plugin {
   const serve: Connect.NextHandleFunction = (request, response, next) => {

@@ -30,7 +30,6 @@
     "build": "astro build --force",
     "types": "astro check",
     "test": "vitest run",
-    "test:pages": "playwright test",
-    "placeholders": "node scripts/make-placeholders.ts"
+    "test:pages": "playwright test"
   }
 }

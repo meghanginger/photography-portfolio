@@ -14,3 +14,4 @@ or copy its budget or plans into public files, commits or pull requests.
 - `studio build` writes photos to `images/`, and `npm run dev` shows them. Tests answer photo requests with stand-ins when the real file is not on this computer, so they pass on GitHub too.
 - Never read `~/.config/studio/.env`: it holds the R2 keys. Tests point studio at a temporary file instead.
 - How essays and the about page place photos: `docs/writing.md`. Keep it in step with the layouts.
+- New collections and publishing: the `/new-post` and `/publish` skills in `.claude/skills/`.

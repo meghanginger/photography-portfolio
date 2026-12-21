@@ -1,17 +1,15 @@
-# The portfolio, shown on /portfolio in the order written here.
+# The portfolio, shown on the home page in the order written here.
 #
 # Each photo is one entry starting with "- file:":
 #
 #   - file: 01.jpg                    the photo, in this folder (required)
 #     alt: What the photo shows       for people who cannot see it (required)
-#     caption: Optional grey text     shown under the photo (optional)
+#     caption: Optional grey text     shown with the photo in the full-screen viewer (optional)
 #
 # The photo files sit in this folder but are ignored by git. "studio build"
 # adds them to content/manifest.json as "portfolio/<file>". The build stops,
 # naming this file and the photo, if a photo is not in the manifest or its
 # alt text is empty.
-#
-# Everything below is a placeholder: grey shapes standing in for real photos.
 
 - file: mexico-city.tif
   alt: "Mexico City, 2026"
