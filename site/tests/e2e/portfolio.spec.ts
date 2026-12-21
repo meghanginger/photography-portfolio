@@ -10,7 +10,7 @@ const listed = loadPortfolio(CONTENT_DIR, loadManifest(MANIFEST_PATH), IMAGE_BAS
 
 test.beforeEach(async ({ page }) => {
   await servePhotos(page);
-  await page.goto('/portfolio');
+  await page.goto('/');
   // The viewer is ready once Vue has taken over the page.
   await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
 });
@@ -35,7 +35,7 @@ test('clicking a photo shows it full screen over the page', async ({ page }) => 
   await expect(viewer(page)).toContainText('2 of');
   // The portfolio stays underneath.
   await expect(page.locator('.portfolio')).toBeAttached();
-  await expect(page).toHaveURL(/\/portfolio$/);
+  await expect(page).toHaveURL(/:\d+\/$/);
 
   const image = viewer(page).locator('img');
   await expect.poll(() => image.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
@@ -131,7 +131,7 @@ test('swiping moves between photos, and a click beside the photo closes it', asy
 test('without JavaScript, each photo links to its largest file', async ({ browser }, info) => {
   const page = await browser.newPage({ javaScriptEnabled: false, baseURL: info.project.use.baseURL! });
   await servePhotos(page);
-  await page.goto('/portfolio');
+  await page.goto('/');
   const href = await page.locator('a[data-viewer="0"]').getAttribute('href');
   expect(href).toMatch(/\/img\/[0-9a-f]{8}\/\d+\.jpg$/);
   await page.close();

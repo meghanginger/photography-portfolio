@@ -1,4 +1,4 @@
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { servePhotos } from './photos.ts';
@@ -67,15 +67,24 @@ for (const path of pages) {
 }
 
 test('the menu links to every section and marks the current one', async ({ page }) => {
-  const sections = [['/', 'Collections'], ...essays.map((path) => [path, 'Collections']), ['/portfolio', 'Portfolio'], ['/about', 'About']];
+  const sections = [['/', 'Portfolio'], ['/collections', 'Collections'], ...essays.map((path) => [path, 'Collections']), ['/about', 'About']];
   for (const [path, current] of sections) {
     await page.goto(path!);
     const menu = page.getByRole('navigation', { name: 'Main' });
-    await expect(menu.getByRole('link')).toHaveText(['Collections', 'Portfolio', 'About']);
+    await expect(menu.getByRole('link')).toHaveText(['Portfolio', 'Collections', 'About']);
     await expect(menu.locator('[aria-current="page"]')).toHaveText(current!);
   }
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Collections' }).click();
-  await expect(page).toHaveURL(/\/$/);
+  await expect(page).toHaveURL(/\/collections$/);
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Portfolio' }).click();
+  await expect(page).toHaveURL(/:\d+\/$/);
+  await expect(page.locator('.portfolio')).toBeVisible();
+});
+
+test('the old /portfolio address redirects to the home page', () => {
+  // Cloudflare applies _redirects; the local preview server does not, so check the rule itself.
+  const rules = readFileSync('dist/_redirects', 'utf8').split('\n').filter((line) => line && !line.startsWith('#'));
+  expect(rules).toContain('/portfolio / 301');
 });
 
 test('the feed is served as RSS and links to every published essay', async ({ request }) => {
@@ -97,7 +106,7 @@ test('an unknown address shows the 404 page', async ({ page }) => {
 test('Cutive Mono loads from this site for everything but running text', async ({ page }) => {
   const fonts: string[] = [];
   page.on('response', (r) => r.url().includes('/fonts/') && fonts.push(`${r.status()} ${new URL(r.url()).pathname}`));
-  for (const path of ['/', ...essays, '/about']) {
+  for (const path of ['/', '/collections', ...essays, '/about']) {
     await page.goto(path);
     await page.evaluate(() => document.fonts.ready);
     expect(await page.evaluate(() => document.fonts.check('16px "Cutive Mono"')), 'font loaded').toBe(true);

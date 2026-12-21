@@ -1,0 +1,35 @@
+---
+import Page from '../layouts/Page.astro';
+import Picture from '../components/Picture.astro';
+import { findPhoto, loadManifest } from '../lib/manifest.ts';
+import { pictureData } from '../lib/picture.ts';
+import { formatDate, getPosts, isoDate } from '../lib/posts.ts';
+import { IMAGE_BASE, MANIFEST_PATH } from '../lib/settings.ts';
+
+const manifest = loadManifest(MANIFEST_PATH);
+const posts = (await getPosts()).map((post) => {
+  const key = `posts/${post.id}/${post.data.cover}`;
+  const photo = findPhoto(manifest, key, `content/posts/${post.id}/index.md (cover)`);
+  return { ...post, cover: pictureData(photo, 'column', IMAGE_BASE) };
+});
+---
+
+<Page title="Collections" description="Collections of photographs by Meghan Avery." path="/collections">
+  <h1 class="visually-hidden">Collections</h1>
+  {
+    posts.map(({ id, data, cover }, index) => (
+      <article class="entry">
+        <figure class="photo column" style={`--ratio: ${cover.ratio}`}>
+          <Picture data={cover} alt="" eager={index === 0} />
+        </figure>
+        <h2>
+          <a href={`/posts/${id}`}>{data.title}</a>
+        </h2>
+        <p class="date">
+          <time datetime={isoDate(data.date)}>{formatDate(data.date)}</time>
+        </p>
+        <p>{data.summary}</p>
+      </article>
+    ))
+  }
+</Page>
