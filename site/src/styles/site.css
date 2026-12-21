@@ -266,8 +266,22 @@ dialog.viewer[open] {
   grid-template-rows: auto minmax(0, 1fr) auto;
 }
 
+/* The veil over the page. On phones it is solid, as the page behind looks
+   like a mistake there; on wider screens the page shows faintly through. */
 dialog.viewer::backdrop {
-  background: rgb(255 255 255 / 0.96);
+  --veil: 1;
+  background: rgb(255 255 255 / var(--veil));
+}
+
+@media (min-width: 640px) {
+  dialog.viewer::backdrop {
+    --veil: 0.88;
+  }
+}
+
+/* Focus rests on the dialog itself after a tap or click: no ring. */
+dialog.viewer:focus {
+  outline: none;
 }
 
 .viewer .bar {
