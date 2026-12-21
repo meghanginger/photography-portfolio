@@ -38,6 +38,7 @@ function build(body: string, fields: Partial<typeof good> = good, portfolio = go
     html: read('posts/test-essay.html'),
     portfolio: read('index.html'), // the portfolio is the home page
     about: read('about.html'),
+    collections: read('collections.html'),
     feed: read('rss.xml'),
   };
 }
@@ -160,4 +161,19 @@ test('an about photo missing from the manifest fails', () => {
   expect(ok).toBe(false);
   expect(output).toContain('content/about/index.md');
   expect(output).toContain('about/99.jpg');
+});
+
+test('the Collections tab appears only once a collection is published', () => {
+  const published = build('Text.');
+  expect(published.ok, published.output).toBe(true);
+  expect(published.portfolio).toContain('href="/collections"');
+  expect(published.collections).not.toContain('Collections are on the way.');
+
+  const draftOnly = build('Text.', { ...good, draft: 'true' });
+  expect(draftOnly.ok, draftOnly.output).toBe(true);
+  for (const page of [draftOnly.portfolio, draftOnly.about, draftOnly.collections]) {
+    expect(page).not.toContain('href="/collections"');
+  }
+  // Anyone who still goes to the address finds a sentence, not a blank page.
+  expect(draftOnly.collections).toContain('Collections are on the way.');
 });

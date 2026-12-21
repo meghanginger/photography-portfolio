@@ -67,15 +67,20 @@ for (const path of pages) {
 }
 
 test('the menu links to every section and marks the current one', async ({ page }) => {
-  const sections = [['/', 'Portfolio'], ['/collections', 'Collections'], ...essays.map((path) => [path, 'Collections']), ['/about', 'About']];
+  // Collections is in the menu only when at least one is published.
+  const hasCollections = essays.length > 0;
+  const labels = hasCollections ? ['Portfolio', 'Collections', 'About'] : ['Portfolio', 'About'];
+  const sections = [['/', 'Portfolio'], ...(hasCollections ? [['/collections', 'Collections']] : []), ...essays.map((path) => [path, 'Collections']), ['/about', 'About']];
   for (const [path, current] of sections) {
     await page.goto(path!);
     const menu = page.getByRole('navigation', { name: 'Main' });
-    await expect(menu.getByRole('link')).toHaveText(['Portfolio', 'Collections', 'About']);
+    await expect(menu.getByRole('link')).toHaveText(labels);
     await expect(menu.locator('[aria-current="page"]')).toHaveText(current!);
   }
-  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Collections' }).click();
-  await expect(page).toHaveURL(/\/collections$/);
+  if (hasCollections) {
+    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Collections' }).click();
+    await expect(page).toHaveURL(/\/collections$/);
+  }
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Portfolio' }).click();
   await expect(page).toHaveURL(/:\d+\/$/);
   await expect(page.locator('.portfolio')).toBeVisible();
