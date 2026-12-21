@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import type { Page } from '@playwright/test';
+import type { Page, Route } from '@playwright/test';
 import sharp from 'sharp';
 import { loadManifest } from '../../src/lib/manifest.ts';
 import { LOCAL_IMAGES_DIR, MANIFEST_PATH } from '../../src/lib/settings.ts';
@@ -14,7 +14,15 @@ import { LOCAL_IMAGES_DIR, MANIFEST_PATH } from '../../src/lib/settings.ts';
  */
 export async function servePhotos(page: Page) {
   const photos = new Map(Object.values(loadManifest(MANIFEST_PATH).photos).map((p) => [p.hash, p]));
-  await page.route(/\/img\/[0-9a-f]+\/\d+\.(avif|jpg)$/, async (route) => {
+  await page.route(/\/img\/[0-9a-f]+\/\d+\.(avif|jpg)$/, (route) =>
+    answer(route).catch((error: Error) => {
+      // The browser dropped the request, for example when the photo viewer
+      // moved on before a preloaded photo arrived. Nothing is waiting for it.
+      if (!/disposed|closed/i.test(error.message)) throw error;
+    }),
+  );
+
+  async function answer(route: Route) {
     const served = await route.fetch();
     if (served.ok()) return route.fulfill({ response: served });
 
@@ -36,5 +44,5 @@ export async function servePhotos(page: Page) {
     });
     const body = await (format === 'avif' ? image.avif() : image.jpeg()).toBuffer();
     return route.fulfill({ body, contentType: type });
-  });
+  }
 }
