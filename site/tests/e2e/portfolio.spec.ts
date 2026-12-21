@@ -136,3 +136,25 @@ test('without JavaScript, each photo links to its largest file', async ({ browse
   expect(href).toMatch(/\/img\/[0-9a-f]{8}\/\d+\.jpg$/);
   await page.close();
 });
+
+test('a tap or click opens the viewer with no focus ring; the keyboard still gets one', async ({ page }) => {
+  await page.locator('a[data-viewer="0"]').click();
+  await expect(viewer(page)).toBeFocused();
+  const ringed = await page.evaluate(() => [...document.querySelectorAll('dialog *, dialog')].filter((e) => e.matches(':focus-visible')).length);
+  expect(ringed, 'elements showing a focus ring').toBe(0);
+  // Arrow keys and Escape still work with focus on the dialog.
+  await page.keyboard.press('ArrowRight');
+  expect(await shownAlt(page)).toBe(await altOf(page, 1));
+  await page.keyboard.press('Escape');
+  await expect(viewer(page)).toBeHidden();
+});
+
+test('the veil is solid on phones and lets the page show through on wider screens', async ({ page }, info) => {
+  await page.locator('a[data-viewer="0"]').click();
+  const veil = await viewer(page).evaluate((d) => getComputedStyle(d, '::backdrop').backgroundColor);
+  // "rgb(r, g, b)" is solid; "rgba(r, g, b, a)" carries its opacity last.
+  const parts = veil.match(/[\d.]+/g)!.map(Number);
+  const alpha = parts.length === 4 ? parts[3]! : 1;
+  if (info.project.name === 'phone') expect(alpha, veil).toBe(1);
+  else expect(alpha, veil).toBeLessThan(0.95);
+});

@@ -38,11 +38,17 @@ function preloadAround(i: number) {
   }
 }
 
-async function open(i: number) {
+/**
+ * Opened from the keyboard, focus goes to the first button, as usual for a
+ * dialog. Opened by a tap or click, focus stays on the dialog itself, so
+ * phones, which show focus rings after a tap, draw no box around Close.
+ */
+async function open(i: number, byKeyboard: boolean) {
   index.value = i;
   // Wait for the buttons to exist, so the dialog can move focus to them.
   await nextTick();
   dialog.value?.showModal();
+  if (!byKeyboard) dialog.value?.focus();
   preloadAround(i);
 }
 
@@ -107,7 +113,8 @@ function onPageClick(event: MouseEvent) {
   const link = (event.target as Element).closest<HTMLAnchorElement>('a[data-viewer]');
   if (!link) return;
   event.preventDefault();
-  open(Number(link.dataset.viewer));
+  // A click made with Enter has no click count.
+  open(Number(link.dataset.viewer), event.detail === 0);
 }
 
 onMounted(() => document.addEventListener('click', onPageClick));
@@ -118,6 +125,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onPageClick));
   <dialog
     ref="dialog"
     class="viewer"
+    tabindex="-1"
     aria-label="Photo viewer"
     @close="closed"
     @keydown="onKey"
