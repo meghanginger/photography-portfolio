@@ -13,29 +13,102 @@
 #
 # Everything below is a placeholder: grey shapes standing in for real photos.
 
-- file: 01.jpg
-  alt: "Placeholder: a pale sun above a dark horizon, landscape"
-  caption: Placeholder. Real photographs will replace these grey shapes.
+- file: mexico-city.tif
+  alt: "Mexico City, 2026"
+  caption: Mexico City, 2026
 
-- file: 02.jpg
-  alt: "Placeholder: a pale sun above dark ground, portrait"
+- file: icicles.tif
+  alt: "Icicles, Upstate New York"
+  caption: Icicles, Upstate New York, 2026
 
-- file: 03.jpg
-  alt: "Placeholder: a pale sun above a dark horizon, square"
-  caption: Placeholder caption
+- file: wales-sea.tif
+  alt: "The Sea, Wales, 2025"
+  caption: The Sea, Wales, 2025
 
-- file: 04.jpg
-  alt: "Placeholder: a wide panorama with a dark band along the bottom"
+- file: red-hook.tif
+  alt: "Red hook, New York City, 2026"
+  caption: Red hook, New York City, 2026
 
-- file: 05.jpg
-  alt: "Placeholder: a pale sun above a dark horizon, landscape"
+- file: sicily-kites.tif
+  alt: "Kites, 2025"
+  caption: Kites, Sicily, 2025
 
-- file: 06.jpg
-  alt: "Placeholder: a pale sun above dark ground, portrait"
-  caption: Placeholder caption
 
-- file: 07.jpg
-  alt: "Placeholder: a pale sun above a dark horizon, wide landscape"
+- file: james_1.tif
+  alt: "James, 2026"
+  caption: James, 2026
 
-- file: 08.jpg
-  alt: "Placeholder: a pale sun above dark ground, portrait"
+- file: tacoma.tif
+  alt: "Tacoma, 2026"
+  caption: Tacoma, 2026
+
+- file: mount-rainier.tif
+  alt: "Mount Rainier, Washington, 2026"
+  caption: Mount Rainier, Washington, 2026
+
+- file: sete.tif
+  alt: "Sète, 2026"
+  caption: Sète, 2026
+
+- file: self.tif
+  alt: "Self, 2026"
+  caption: Self, 2026
+
+
+- file: seattle.tif
+  alt: "Seattle, 2026"
+  caption: Seattle, 2026
+
+
+
+- file: masha.tif
+  alt: "Masha, 2026"
+  caption: Masha, 2026
+
+- file: home-at-night_2.tif
+  alt: "Home at night, 2025"
+  caption: Home at night, 2025
+
+- file: times-square.tif
+  alt: "Times Square, 2026"
+  caption: Times Square, 2026
+
+
+
+- file: home-at-night_1.tif
+  alt: "Home at night, 2025"
+  caption: Home at night, 2025
+
+- file: james_2.tif
+  alt: "James, 2026"
+  caption: James, 2026
+
+- file: home-at-night_3.tif
+  alt: "Home at night, 2025"
+  caption: Home at night, 2025
+
+- file: oculus.tif
+  alt: "Oculus NYC, 2026"
+  caption: Oculus NYC, 2026
+
+- file: home-at-night_4.tif
+  alt: "Home at night, 2025"
+  caption: Home at night, 2025
+
+- file: teotihuacan_1.tif
+  alt: "Teotihuacán, 2026"
+  caption: Teotihuacán, 2026
+
+- file: voladores.tif
+  alt: "Danza de los Voladores, Mexico City, 2026"
+  caption: Danza de los Voladores, Mexico City, 2026
+
+- file: home-at-night_5.tif
+  alt: "Home at night, 2025"
+  caption: Home at night, 2025
+
+- file: teotihuacan_2.tif
+  alt: "Teotihuacán, 2026"
+  caption: Teotihuacán, 2026
+
+

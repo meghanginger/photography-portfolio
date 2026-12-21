@@ -3,9 +3,12 @@ title: About
 description: About Meghan Avery and this site. This text is a placeholder.
 ---
 
-This page is a placeholder. The real text about the photographer and their
-work has not been written yet.
+:::full
+![Meghan](DSC_2047-2.tif)
+:::
 
-When it is, it will go in this file, `content/about/index.md`, as ordinary
-Markdown, and this paragraph will be replaced. Photos go beside it in
-`content/about/`, and use the same layouts as an essay.
+Thanks for being here :)
+
+[@meghan.snaps.film](https://www.instagram.com/meghan.snaps.film/)
+
+Cameras: Pentax k1000 (the old reliable), Fuji Zoom Date 90

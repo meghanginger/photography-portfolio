@@ -1,148 +1,340 @@
 {
   "version": 1,
   "photos": {
-    "posts/placeholder-essay/01.jpg": {
-      "hash": "5bae866d",
-      "width": 1600,
-      "height": 1067,
-      "colour": "#9d9d9b",
+    "about/DSC_2047-2.tif": {
+      "hash": "efc78a5c",
+      "width": 2400,
+      "height": 1920,
+      "colour": "#727272",
       "sizes": [
         480,
         800,
         1200,
-        1600
+        1600,
+        2000,
+        2400
       ]
     },
-    "posts/placeholder-essay/02.jpg": {
-      "hash": "0f918ccd",
-      "width": 1600,
-      "height": 1067,
-      "colour": "#7d7d7b",
+    "portfolio/home-at-night_1.tif": {
+      "hash": "2a0901e3",
+      "width": 2400,
+      "height": 1920,
+      "colour": "#433739",
       "sizes": [
         480,
         800,
         1200,
-        1600
+        1600,
+        2000,
+        2400
       ]
     },
-    "posts/placeholder-essay/03.jpg": {
-      "hash": "496a5aed",
-      "width": 1067,
+    "portfolio/home-at-night_2.tif": {
+      "hash": "2450f7e2",
+      "width": 1920,
+      "height": 2400,
+      "colour": "#1b1b31",
+      "sizes": [
+        480,
+        800,
+        1200,
+        1600,
+        2000,
+        2400
+      ]
+    },
+    "portfolio/home-at-night_3.tif": {
+      "hash": "e611f0b9",
+      "width": 1920,
+      "height": 2400,
+      "colour": "#404244",
+      "sizes": [
+        480,
+        800,
+        1200,
+        1600,
+        2000,
+        2400
+      ]
+    },
+    "portfolio/home-at-night_4.tif": {
+      "hash": "12d8e940",
+      "width": 1920,
+      "height": 2400,
+      "colour": "#161d47",
+      "sizes": [
+        480,
+        800,
+        1200,
+        1600,
+        2000,
+        2400
+      ]
+    },
+    "portfolio/home-at-night_5.tif": {
+      "hash": "5f046610",
+      "width": 1920,
+      "height": 2400,
+      "colour": "#34202c",
+      "sizes": [
+        480,
+        800,
+        1200,
+        1600,
+        2000,
+        2400
+      ]
+    },
+    "portfolio/icicles.tif": {
+      "hash": "ddbfa1f7",
+      "width": 2400,
       "height": 1600,
-      "colour": "#6b6b69",
+      "colour": "#656565",
       "sizes": [
         480,
         800,
         1200,
-        1600
+        1600,
+        2000,
+        2400
       ]
     },
-    "posts/placeholder-essay/04.jpg": {
-      "hash": "68f6606a",
-      "width": 1067,
+    "portfolio/james_1.tif": {
+      "hash": "73a917d6",
+      "width": 1855,
+      "height": 2400,
+      "colour": "#828282",
+      "sizes": [
+        480,
+        800,
+        1200,
+        1600,
+        2000,
+        2400
+      ]
+    },
+    "portfolio/james_2.tif": {
+      "hash": "4023be73",
+      "width": 1855,
+      "height": 2400,
+      "colour": "#808080",
+      "sizes": [
+        480,
+        800,
+        1200,
+        1600,
+        2000,
+        2400
+      ]
+    },
+    "portfolio/masha.tif": {
+      "hash": "554fbdf1",
+      "width": 2400,
+      "height": 1920,
+      "colour": "#292929",
+      "sizes": [
+        480,
+        800,
+        1200,
+        1600,
+        2000,
+        2400
+      ]
+    },
+    "portfolio/mexico-city.tif": {
+      "hash": "df2400af",
+      "width": 2400,
+      "height": 1920,
+      "colour": "#807a50",
+      "sizes": [
+        480,
+        800,
+        1200,
+        1600,
+        2000,
+        2400
+      ]
+    },
+    "portfolio/mount-rainier.tif": {
+      "hash": "344a28dc",
+      "width": 2400,
       "height": 1600,
-      "colour": "#b4b4b1",
+      "colour": "#7c7c7c",
       "sizes": [
         480,
         800,
         1200,
-        1600
+        1600,
+        2000,
+        2400
       ]
     },
-    "portfolio/01.jpg": {
-      "hash": "5a34f66d",
-      "width": 1600,
-      "height": 1067,
-      "colour": "#b8b8b4",
+    "portfolio/oculus.tif": {
+      "hash": "258551d0",
+      "width": 2400,
+      "height": 1920,
+      "colour": "#a6a6a6",
       "sizes": [
         480,
         800,
         1200,
-        1600
+        1600,
+        2000,
+        2400
       ]
     },
-    "portfolio/02.jpg": {
-      "hash": "2e4c8242",
-      "width": 1067,
+    "portfolio/red-hook.tif": {
+      "hash": "9f9db6cd",
+      "width": 2400,
+      "height": 1920,
+      "colour": "#7a7a7a",
+      "sizes": [
+        480,
+        800,
+        1200,
+        1600,
+        2000,
+        2400
+      ]
+    },
+    "portfolio/seattle.tif": {
+      "hash": "c794d2ed",
+      "width": 2400,
+      "height": 1855,
+      "colour": "#644949",
+      "sizes": [
+        480,
+        800,
+        1200,
+        1600,
+        2000,
+        2400
+      ]
+    },
+    "portfolio/self.tif": {
+      "hash": "3ef33e19",
+      "width": 2400,
+      "height": 1920,
+      "colour": "#737373",
+      "sizes": [
+        480,
+        800,
+        1200,
+        1600,
+        2000,
+        2400
+      ]
+    },
+    "portfolio/sete.tif": {
+      "hash": "6689a3bf",
+      "width": 2400,
+      "height": 1920,
+      "colour": "#799ab6",
+      "sizes": [
+        480,
+        800,
+        1200,
+        1600,
+        2000,
+        2400
+      ]
+    },
+    "portfolio/sicily-kites.tif": {
+      "hash": "7389614e",
+      "width": 2400,
       "height": 1600,
-      "colour": "#8e8e8a",
+      "colour": "#367cc2",
       "sizes": [
         480,
         800,
         1200,
-        1600
+        1600,
+        2000,
+        2400
       ]
     },
-    "portfolio/03.jpg": {
-      "hash": "65c1ad7e",
-      "width": 1600,
+    "portfolio/tacoma.tif": {
+      "hash": "3208a4df",
+      "width": 2400,
+      "height": 1920,
+      "colour": "#5a5338",
+      "sizes": [
+        480,
+        800,
+        1200,
+        1600,
+        2000,
+        2400
+      ]
+    },
+    "portfolio/teotihuacan_1.tif": {
+      "hash": "436a988c",
+      "width": 2400,
+      "height": 1920,
+      "colour": "#7b8297",
+      "sizes": [
+        480,
+        800,
+        1200,
+        1600,
+        2000,
+        2400
+      ]
+    },
+    "portfolio/teotihuacan_2.tif": {
+      "hash": "6910f020",
+      "width": 2400,
+      "height": 1920,
+      "colour": "#6b6b6b",
+      "sizes": [
+        480,
+        800,
+        1200,
+        1600,
+        2000,
+        2400
+      ]
+    },
+    "portfolio/times-square.tif": {
+      "hash": "862db4c7",
+      "width": 2400,
+      "height": 1920,
+      "colour": "#505050",
+      "sizes": [
+        480,
+        800,
+        1200,
+        1600,
+        2000,
+        2400
+      ]
+    },
+    "portfolio/voladores.tif": {
+      "hash": "d20f2e10",
+      "width": 2400,
+      "height": 1920,
+      "colour": "#c7c7c7",
+      "sizes": [
+        480,
+        800,
+        1200,
+        1600,
+        2000,
+        2400
+      ]
+    },
+    "portfolio/wales-sea.tif": {
+      "hash": "24ad8780",
+      "width": 2400,
       "height": 1600,
-      "colour": "#646461",
+      "colour": "#888c88",
       "sizes": [
         480,
         800,
         1200,
-        1600
-      ]
-    },
-    "portfolio/04.jpg": {
-      "hash": "81fb3c74",
-      "width": 1600,
-      "height": 600,
-      "colour": "#b8b8b4",
-      "sizes": [
-        480,
-        800,
-        1200,
-        1600
-      ]
-    },
-    "portfolio/05.jpg": {
-      "hash": "75cb77b1",
-      "width": 1600,
-      "height": 1200,
-      "colour": "#8e8e8a",
-      "sizes": [
-        480,
-        800,
-        1200,
-        1600
-      ]
-    },
-    "portfolio/06.jpg": {
-      "hash": "0753ffa1",
-      "width": 1200,
-      "height": 1600,
-      "colour": "#646461",
-      "sizes": [
-        480,
-        800,
-        1200,
-        1600
-      ]
-    },
-    "portfolio/07.jpg": {
-      "hash": "d734ac2a",
-      "width": 1600,
-      "height": 900,
-      "colour": "#b8b8b4",
-      "sizes": [
-        480,
-        800,
-        1200,
-        1600
-      ]
-    },
-    "portfolio/08.jpg": {
-      "hash": "e3ac990c",
-      "width": 1280,
-      "height": 1600,
-      "colour": "#8e8e8a",
-      "sizes": [
-        480,
-        800,
-        1200,
-        1600
+        1600,
+        2000,
+        2400
       ]
     }
   }
