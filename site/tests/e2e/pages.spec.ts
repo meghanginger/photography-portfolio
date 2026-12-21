@@ -41,8 +41,8 @@ for (const path of pages) {
       expect(Math.abs(stretch - 1)).toBeLessThan(0.02);
     }
 
-    // Everything in an essay or the portfolio shares one centre line.
-    const offCentre = await page.locator('.essay > *, .portfolio > *').evaluateAll((items) =>
+    // Everything in an essay, and the portfolio mosaic as a whole, shares one centre line.
+    const offCentre = await page.locator('.essay > *, main > .portfolio').evaluateAll((items) =>
       items
         .map((item) => item.getBoundingClientRect())
         .map((box) => Math.abs(box.left + box.width / 2 - document.documentElement.clientWidth / 2))

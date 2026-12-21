@@ -41,6 +41,7 @@ export function loadPortfolio(contentDir: string, manifest: Manifest, imageBase:
       alt: alt.trim(),
       caption: caption?.trim() || undefined,
       picture: pictureData(photo, 'portfolio', imageBase),
+      full: pictureData(photo, 'viewer', imageBase),
     };
   });
 }

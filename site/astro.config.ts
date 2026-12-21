@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import remarkDirective from 'remark-directive';
+import vue from '@astrojs/vue';
 import { loadManifest } from './src/lib/manifest.ts';
 import { remarkPhotos } from './src/lib/remark-photos.ts';
 import { localImages } from './src/lib/local-images.ts';
@@ -15,6 +16,7 @@ export default defineConfig({
   outDir: process.env.OUT_DIR ?? './dist',
   cacheDir: process.env.CACHE_DIR ?? './node_modules/.astro',
   devToolbar: { enabled: false },
+  integrations: [vue()],
   // When photos are served from this site, show studio's local output first.
   vite: { plugins: IMAGE_BASE.startsWith('/') ? [localImages(IMAGE_BASE, LOCAL_IMAGES_DIR)] : [] },
   markdown: {

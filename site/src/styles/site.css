@@ -171,18 +171,126 @@ h1 {
   gap: var(--space) var(--gap);
 }
 
-/* The portfolio: one photo after another, each whole within the window. */
+/* The portfolio: a mosaic of whole photos in columns of different heights.
+   1 column on phones, 2 from 640px, 3 from 1000px. Keep in step with the
+   portfolio sizes in src/lib/picture.ts. */
 main > .portfolio {
   max-width: var(--wide);
+  column-gap: var(--gap);
 }
 
 .portfolio > .photo {
-  margin: 0 auto var(--space);
-  max-width: min(var(--wide), 85vh * var(--ratio));
+  break-inside: avoid;
+  margin-bottom: var(--gap);
 }
 
-.portfolio > .photo:last-child {
-  margin-bottom: 0;
+.portfolio a {
+  display: block;
+  cursor: zoom-in;
+}
+
+@media (min-width: 640px) {
+  main > .portfolio {
+    columns: 2;
+  }
+}
+
+@media (min-width: 1000px) {
+  main > .portfolio {
+    columns: 3;
+  }
+}
+
+/* The full-screen viewer, over the page. */
+html:has(dialog.viewer[open]) {
+  overflow: hidden;
+}
+
+dialog.viewer {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0 var(--edge);
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  touch-action: pan-y;
+}
+
+dialog.viewer[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+dialog.viewer::backdrop {
+  background: rgb(255 255 255 / 0.96);
+}
+
+.viewer .bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.75rem 0;
+}
+
+.viewer .count {
+  margin: 0;
+  color: var(--quiet);
+  font-size: 0.9rem;
+}
+
+.viewer button {
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: var(--quiet);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.viewer button:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.viewer button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+}
+
+/* The photo is as large as fits, never cropped or stretched. */
+.viewer .stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 0;
+  margin: 0;
+}
+
+.viewer picture {
+  display: contents;
+}
+
+.viewer img {
+  display: block;
+  min-height: 0;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+}
+
+.viewer figcaption {
+  margin-top: 0.6rem;
+  color: var(--quiet);
+  font-size: 0.9rem;
+  text-align: center;
 }
 
 @media (min-width: 640px) {
