@@ -16,9 +16,9 @@ export async function servePhotos(page: Page) {
   const photos = new Map(Object.values(loadManifest(MANIFEST_PATH).photos).map((p) => [p.hash, p]));
   await page.route(/\/img\/[0-9a-f]+\/\d+\.(avif|jpg)$/, (route) =>
     answer(route).catch((error: Error) => {
-      // The browser dropped the request, for example when the photo viewer
-      // moved on before a preloaded photo arrived. Nothing is waiting for it.
-      if (!/disposed|closed/i.test(error.message)) throw error;
+      // The browser dropped the request, or the test finished, for example when
+      // the photo viewer moved on before a photo arrived. Nothing is waiting for it.
+      if (!/disposed|closed|test ended/i.test(error.message)) throw error;
     }),
   );
 
