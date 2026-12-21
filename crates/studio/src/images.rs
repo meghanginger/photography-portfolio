@@ -294,7 +294,8 @@ mod tests {
 
     #[test]
     fn never_enlarges() {
-        assert_eq!(sizes_for(6000), [480, 800, 1200, 1600]);
+        assert_eq!(sizes_for(6000), [480, 800, 1200, 1600, 2000, 2400]);
+        assert_eq!(sizes_for(2400), [480, 800, 1200, 1600, 2000, 2400]);
         assert_eq!(sizes_for(1600), [480, 800, 1200, 1600]);
         assert_eq!(sizes_for(1200), [480, 800, 1200]);
         assert_eq!(sizes_for(1000), [480, 800, 1000]);
