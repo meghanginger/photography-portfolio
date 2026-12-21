@@ -67,14 +67,14 @@ for (const path of pages) {
 }
 
 test('the menu links to every section and marks the current one', async ({ page }) => {
-  const sections = [['/', 'Essays'], ...essays.map((path) => [path, 'Essays']), ['/portfolio', 'Portfolio'], ['/about', 'About']];
+  const sections = [['/', 'Collections'], ...essays.map((path) => [path, 'Collections']), ['/portfolio', 'Portfolio'], ['/about', 'About']];
   for (const [path, current] of sections) {
     await page.goto(path!);
     const menu = page.getByRole('navigation', { name: 'Main' });
-    await expect(menu.getByRole('link')).toHaveText(['Essays', 'Portfolio', 'About']);
+    await expect(menu.getByRole('link')).toHaveText(['Collections', 'Portfolio', 'About']);
     await expect(menu.locator('[aria-current="page"]')).toHaveText(current!);
   }
-  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Essays' }).click();
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Collections' }).click();
   await expect(page).toHaveURL(/\/$/);
 });
 

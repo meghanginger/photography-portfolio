@@ -8,7 +8,7 @@ export async function GET(context: APIContext) {
   const posts = (await getPosts()).filter((post) => !post.data.draft);
   return rss({
     title: SITE_NAME,
-    description: 'Photographs and essays by Meghan Avery.',
+    description: 'Photographs and collections by Meghan Avery.',
     site: context.site!,
     trailingSlash: false,
     customData: '<language>en-gb</language>',

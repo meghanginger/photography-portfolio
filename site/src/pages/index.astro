@@ -14,8 +14,8 @@ const posts = (await getPosts()).map((post) => {
 });
 ---
 
-<Page description="Photographs and essays by Meghan Avery." path="/">
-  <h1 class="visually-hidden">{SITE_NAME}: essays</h1>
+<Page description="Photographs and collections by Meghan Avery." path="/">
+  <h1 class="visually-hidden">{SITE_NAME}: collections</h1>
   {
     posts.map(({ id, data, cover }, index) => (
       <article class="entry">
