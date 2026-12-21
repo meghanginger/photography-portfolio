@@ -1,10 +1,15 @@
 #!/usr/bin/env bash
-# Stop hook: a session cannot finish while ./check fails.
+# Stop hook: a session cannot finish while ./check fails, except on main.
 # Skips the run when nothing has changed since the last pass, so plain
 # questions stay quick. Gives up after 5 failures in a row, so a problem
 # Claude cannot fix does not use up the plan.
 set -uo pipefail
 cd "${CLAUDE_PROJECT_DIR:-$(dirname "$0")/../..}" || exit 0
+
+# On main, the owner writes content, which may be half finished, and code
+# never changes there directly: it arrives through pull requests, which CI
+# checks. So only check folders on their own branch, where code changes.
+[[ "$(git symbolic-ref --short -q HEAD)" == "main" ]] && exit 0
 state="$(git rev-parse --absolute-git-dir 2>/dev/null)/check-state" || exit 0
 mkdir -p "$state"
 

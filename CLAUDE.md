@@ -4,7 +4,7 @@ Read `SPEC.md` first. It is the source of truth, including the safety rules in s
 It is private and ignored by git, so it exists only on the owner's laptop. Never commit it,
 or copy its budget or plans into public files, commits or pull requests.
 
-- `./check` runs everything that must pass. A Stop hook and CI run the same command.
+- `./check` runs everything that must pass. CI runs it on every pull request, and a Stop hook runs it at the end of a session, except on `main`, where the owner writes content.
 - Site commands run from `site/`: `npm run dev`, `npm run build`, `npm run test:pages`.
 - Node version is in `.nvmrc`. In a new shell: `. ~/.nvm/nvm.sh && nvm use`.
 - On the owner's Mac use `/usr/bin/git`. The `git` on the PATH is from 2017.
